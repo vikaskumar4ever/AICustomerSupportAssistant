@@ -44,3 +44,7 @@ This is a mock image, not a live execution.
 
 ## Limitations
 Demo API-key authentication uses a single synthetic customer. Production needs JWT identity mapping, tenant authorization, rate limiting, persistent storage, telemetry and stronger tool argument validation. Tool calls are limited to five rounds. Unit tests cover demo data access. CI configuration is included; build, tests and live Azure integration are not verified here.
+
+## Swagger UI
+Run locally with `ASPNETCORE_ENVIRONMENT=Development dotnet run --project WebApi --urls http://localhost:5000` and open http://localhost:5000/swagger. Swagger is enabled only in Development.
+Use Authorize to enter the configured demo X-Api-Key. JWT is not yet implemented.

@@ -11,7 +11,14 @@ builder.Services.AddHttpClient<ISupportAssistant,AzureSupportAssistant>(client=>
  client.DefaultRequestHeaders.Add("api-key",builder.Configuration["AzureOpenAI:Key"] ?? throw new InvalidOperationException("Missing AzureOpenAI:Key"));
  client.Timeout=TimeSpan.FromSeconds(60);
 });
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(o=>{
+ o.AddSecurityDefinition("DemoKey",new Microsoft.OpenApi.Models.OpenApiSecurityScheme{Type=Microsoft.OpenApi.Models.SecuritySchemeType.ApiKey,Name="X-Api-Key",In=Microsoft.OpenApi.Models.ParameterLocation.Header});
+ o.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement{{new Microsoft.OpenApi.Models.OpenApiSecurityScheme{Reference=new Microsoft.OpenApi.Models.OpenApiReference{Type=Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,Id="DemoKey"}},Array.Empty<string>()}});
+});
 var app=builder.Build();
+if(app.Environment.IsDevelopment()){app.UseSwagger();app.UseSwaggerUI();}
+
 app.UseExceptionHandler();
 app.MapPost("/api/support/ask",async (AskRequest request,HttpContext context,ISupportAssistant assistant,CancellationToken ct)=>{
  var key=app.Configuration["Support:DemoKey"];
